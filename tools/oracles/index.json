@@ -1,0 +1,1819 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "us-aca-cliff",
+  "cases": [
+    {
+      "id": "us-01-exact-400-fpl-eligible",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 1: Exact 400.00% FPL single contiguous — eligible ($5,165 PTC)"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "62600.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "4800.00"
+      },
+      "expected": {
+        "fplCents": "1565000",
+        "cliffThreshold400Cents": "6260000",
+        "fplPctLine5": "400",
+        "isEligible": true,
+        "applicableFigureBps": "996",
+        "annualContributionCents": "623500",
+        "monthlyContributionCents": "52000",
+        "allowedPtcCents": "516500",
+        "additionalRefundablePtcCents": "36500",
+        "excessAptcRepaymentCents": "0",
+        "netAnnualPremiumOutOfPocketCents": "563500"
+      }
+    },
+    {
+      "id": "us-02-one-dollar-over-cliff-loss",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 2: $1 over 400% FPL cliff — $0 PTC & $4,800 uncapped repayment"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "62601.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "4800.00"
+      },
+      "expected": {
+        "fplPctLine5": "401",
+        "overCliffAmountCents": "100",
+        "isEligible": false,
+        "applicableFigureBps": "0",
+        "allowedPtcCents": "0",
+        "additionalRefundablePtcCents": "0",
+        "excessAptcRepaymentCents": "480000",
+        "cliffLossAmountCents": "516500",
+        "netAnnualPremiumOutOfPocketCents": "1080000"
+      }
+    },
+    {
+      "id": "us-03-couple-cliff-rescue-ira-hsa",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 3: Married couple rescues $15,584 PTC via $3,500 verified pre-tax deduction"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "2",
+        "filingStatus": "mfj",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "88000.00",
+        "plannedMagiReductionUsd": "3500.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "1800.00",
+        "monthlySlcspPremiumUsd": "2000.00",
+        "annualAptcPaidUsd": "12000.00"
+      },
+      "expected": {
+        "fplCents": "2115000",
+        "cliffThreshold400Cents": "8460000",
+        "effectiveMagiCents": "8450000",
+        "fplPctLine5": "399",
+        "isEligible": true,
+        "applicableFigureBps": "996",
+        "annualContributionCents": "841600",
+        "allowedPtcCents": "1558400",
+        "additionalRefundablePtcCents": "358400",
+        "excessAptcRepaymentCents": "0",
+        "moopCeilingCents": "1060000"
+      }
+    },
+    {
+      "id": "us-04-family4-225-fpl-uncapped-repay",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 4: Family of 4 at 225% FPL — 100% uncapped $1,252 APTC repayment (P.L. 119-21 § 71305)"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "4",
+        "filingStatus": "mfj",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "family",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "72500.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "1600.00",
+        "monthlySlcspPremiumUsd": "1850.00",
+        "annualAptcPaidUsd": "18000.00"
+      },
+      "expected": {
+        "fplCents": "3215000",
+        "fplPctLine5": "225",
+        "isEligible": true,
+        "applicableFigureBps": "752",
+        "annualContributionCents": "545200",
+        "allowedPtcCents": "1674800",
+        "excessAptcRepaymentCents": "125200",
+        "netAnnualPremiumOutOfPocketCents": "245200",
+        "moopCeilingCents": "2120000"
+      }
+    },
+    {
+      "id": "us-05-alaska-couple-175-tie-break",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 5: Alaska family of 2 (or CA->AK move) at 175% FPL — exact Table 2 half-up 0.0540"
+      ],
+      "input": {
+        "region": "alaska",
+        "familySize": "2",
+        "filingStatus": "mfj",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "46300.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "1900.00",
+        "monthlySlcspPremiumUsd": "2100.00",
+        "annualAptcPaidUsd": "22000.00"
+      },
+      "expected": {
+        "fplCents": "2643000",
+        "cliffThreshold400Cents": "10572000",
+        "fplPctLine5": "175",
+        "applicableFigureBps": "540",
+        "annualContributionCents": "250000",
+        "allowedPtcCents": "2270000",
+        "additionalRefundablePtcCents": "70000",
+        "netAnnualPremiumOutOfPocketCents": "10000"
+      }
+    },
+    {
+      "id": "us-06-hawaii-single-136-bronze-cap",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 6: Hawaii single Bronze 136% FPL (0.0333) — enrollment premium cap & HSA compatible"
+      ],
+      "input": {
+        "region": "hawaii",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "bronze",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "24500.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "420.00",
+        "monthlySlcspPremiumUsd": "750.00",
+        "annualAptcPaidUsd": "4800.00"
+      },
+      "expected": {
+        "fplCents": "1799000",
+        "fplPctLine5": "136",
+        "applicableFigureBps": "333",
+        "hsaPlanCompatible": true,
+        "annualContributionCents": "81600",
+        "allowedPtcCents": "504000",
+        "additionalRefundablePtcCents": "24000",
+        "netAnnualPremiumOutOfPocketCents": "0"
+      }
+    },
+    {
+      "id": "us-07-partial-year-7mo-monthly",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 7: Partial-year 7 months at 200% FPL — Form 8962 Lines 12-23 monthly calculation"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "31300.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "7",
+        "monthlyEnrollmentPremiumUsd": "600.00",
+        "monthlySlcspPremiumUsd": "650.00",
+        "annualAptcPaidUsd": "3000.00"
+      },
+      "expected": {
+        "fplPctLine5": "200",
+        "applicableFigureBps": "660",
+        "annualContributionCents": "206600",
+        "monthlyContributionCents": "17200",
+        "allowedPtcCents": "334600",
+        "additionalRefundablePtcCents": "34600",
+        "netAnnualPremiumOutOfPocketCents": "85400"
+      }
+    },
+    {
+      "id": "us-08-below-100-safe-harbor-eligible",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 8a: Below 100% FPL (89%) with Marketplace estimated-income safe harbor & APTC paid"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "1",
+        "householdMagiUsd": "14000.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "600.00",
+        "monthlySlcspPremiumUsd": "650.00",
+        "annualAptcPaidUsd": "7200.00"
+      },
+      "expected": {
+        "fplPctLine5": "89",
+        "isEligible": true,
+        "applicableFigureBps": "210",
+        "annualContributionCents": "29400",
+        "monthlyContributionCents": "2500",
+        "allowedPtcCents": "720000",
+        "excessAptcRepaymentCents": "0"
+      }
+    },
+    {
+      "id": "us-09-below-100-no-safe-harbor-ineligible",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 8b: Below 100% FPL without safe harbor (P.L. 119-21 § 71302 repeal) — $0 PTC"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "14000.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "600.00",
+        "monthlySlcspPremiumUsd": "650.00",
+        "annualAptcPaidUsd": "0.00"
+      },
+      "expected": {
+        "fplPctLine5": "89",
+        "isEligible": false,
+        "applicableFigureBps": "0",
+        "allowedPtcCents": "0",
+        "netAnnualPremiumOutOfPocketCents": "720000"
+      }
+    },
+    {
+      "id": "us-10-mfs-no-exception-uncapped-repay",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 9: Married Filing Separately without Exception 2 — $0 PTC & full $3,600 repayment"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "mfs_no_exception",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "45000.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "700.00",
+        "monthlySlcspPremiumUsd": "750.00",
+        "annualAptcPaidUsd": "3600.00"
+      },
+      "expected": {
+        "fplPctLine5": "287",
+        "isEligible": false,
+        "allowedPtcCents": "0",
+        "excessAptcRepaymentCents": "360000",
+        "at400FplAllowedPtcCents": "0"
+      }
+    },
+    {
+      "id": "us-11-132-fpl-pre-jump",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 10a: 132% FPL (truncated from 132.996%) — 0.0210 before statutory jump"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "20814.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "600.00",
+        "monthlySlcspPremiumUsd": "650.00",
+        "annualAptcPaidUsd": "7000.00"
+      },
+      "expected": {
+        "fplPctLine5": "132",
+        "applicableFigureBps": "210",
+        "annualContributionCents": "43700",
+        "allowedPtcCents": "720000"
+      }
+    },
+    {
+      "id": "us-12-133-fpl-statutory-jump",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 10b: 133% FPL ($1 more than 132%) — statutory jump to 0.0314 (+$217 contrib)"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "20815.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "600.00",
+        "monthlySlcspPremiumUsd": "650.00",
+        "annualAptcPaidUsd": "7000.00"
+      },
+      "expected": {
+        "fplPctLine5": "133",
+        "applicableFigureBps": "314",
+        "annualContributionCents": "65400",
+        "allowedPtcCents": "714600"
+      }
+    },
+    {
+      "id": "us-13-99-fpl-no-safe-harbor-repay",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 11: 99% FPL without safe harbor & $6,000 APTC paid — full uncapped repayment"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "15500.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "600.00",
+        "monthlySlcspPremiumUsd": "650.00",
+        "annualAptcPaidUsd": "6000.00"
+      },
+      "expected": {
+        "fplPctLine5": "99",
+        "isEligible": false,
+        "allowedPtcCents": "0",
+        "excessAptcRepaymentCents": "600000"
+      }
+    },
+    {
+      "id": "us-14-mfs-exception2-eligible",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 12a: MFS Exception 2 (domestic abuse/abandonment, within 3-yr limit) — eligible"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "mfs_exception2",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "31300.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "600.00",
+        "monthlySlcspPremiumUsd": "650.00",
+        "annualAptcPaidUsd": "4800.00"
+      },
+      "expected": {
+        "fplPctLine5": "200",
+        "isEligible": true,
+        "applicableFigureBps": "660",
+        "annualContributionCents": "206600",
+        "allowedPtcCents": "573400",
+        "additionalRefundablePtcCents": "93400"
+      }
+    },
+    {
+      "id": "us-15-mfs-exception2-3yr-limit-blocked",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 12b: MFS Exception 2 already used 2023-2025 — ineligible & full repayment"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "mfs_exception2",
+        "mfsException2Prior3Years": "1",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "31300.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "600.00",
+        "monthlySlcspPremiumUsd": "650.00",
+        "annualAptcPaidUsd": "4800.00"
+      },
+      "expected": {
+        "isEligible": false,
+        "allowedPtcCents": "0",
+        "excessAptcRepaymentCents": "480000"
+      }
+    },
+    {
+      "id": "us-16-catastrophic-hsa-yes-ptc-zero",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Case 13: Catastrophic plan at 200% FPL — HSA-eligible (P.L. 119-21 § 71307), PTC = $0"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "catastrophic",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "31300.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "350.00",
+        "monthlySlcspPremiumUsd": "650.00",
+        "annualAptcPaidUsd": "1200.00"
+      },
+      "expected": {
+        "hsaPlanCompatible": true,
+        "isEligible": false,
+        "allowedPtcCents": "0",
+        "excessAptcRepaymentCents": "120000",
+        "netAnnualPremiumOutOfPocketCents": "420000"
+      }
+    },
+    {
+      "id": "us-17-off-exchange-non-qhp-blocked",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Off-Exchange / SHOP non-QHP plan — ineligible for PTC"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "off_exchange_or_non_qhp",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "31300.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "0.00"
+      },
+      "expected": {
+        "hsaPlanCompatible": false,
+        "isEligible": false,
+        "allowedPtcCents": "0"
+      }
+    },
+    {
+      "id": "us-18-claimable-dependent-blocked",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Taxpayer claimable as dependent — ineligible for PTC & full APTC repayment"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "1",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "25000.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "2400.00"
+      },
+      "expected": {
+        "isEligible": false,
+        "allowedPtcCents": "0",
+        "excessAptcRepaymentCents": "240000"
+      }
+    },
+    {
+      "id": "us-19-other-mec-blocked",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Eligible for other MEC (Medicare / Medicaid / affordable MV employer plan) — $0 PTC"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "1",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "40000.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "3000.00"
+      },
+      "expected": {
+        "isEligible": false,
+        "allowedPtcCents": "0",
+        "excessAptcRepaymentCents": "300000"
+      }
+    },
+    {
+      "id": "us-20-income-based-sep-disallowed",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Enrolled via income-based SEP without QLE (P.L. 119-21 § 71304) — $0 PTC"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "1",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "23475.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "5000.00"
+      },
+      "expected": {
+        "isEligible": false,
+        "allowedPtcCents": "0",
+        "excessAptcRepaymentCents": "500000"
+      }
+    },
+    {
+      "id": "us-21-exact-one-cent-over-cliff",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Cent-level boundary: $62,600.01 ($0.01 over 400% FPL) -> Line 5 = 401%, $0 PTC"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "62600.01",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "4800.00"
+      },
+      "expected": {
+        "fplPctLine5": "401",
+        "overCliffAmountCents": "1",
+        "isEligible": false,
+        "allowedPtcCents": "0",
+        "excessAptcRepaymentCents": "480000"
+      }
+    },
+    {
+      "id": "us-22-exact-one-cent-under-cliff",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Cent-level boundary: $62,599.99 ($0.01 under 400% FPL) -> truncated Line 5 = 399%, eligible"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "62599.99",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "4800.00"
+      },
+      "expected": {
+        "fplPctLine5": "399",
+        "headroomToCliffCents": "1",
+        "isEligible": true,
+        "applicableFigureBps": "996",
+        "annualContributionCents": "623500",
+        "allowedPtcCents": "516500"
+      }
+    },
+    {
+      "id": "us-23-149-to-150-bracket-boundary",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Table 2 boundary 149% -> 0.0413 ($23,318.50 single contiguous)"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "23318.50",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "0.00"
+      },
+      "expected": {
+        "fplPctLine5": "149",
+        "applicableFigureBps": "413",
+        "annualContributionCents": "96300",
+        "allowedPtcCents": "1043700"
+      }
+    },
+    {
+      "id": "us-24-199-to-200-bracket-boundary",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Table 2 boundary 199% -> 0.0655 ($31,143.50 single contiguous)"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "31143.50",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "0.00"
+      },
+      "expected": {
+        "fplPctLine5": "199",
+        "applicableFigureBps": "655",
+        "annualContributionCents": "204000",
+        "allowedPtcCents": "936000"
+      }
+    },
+    {
+      "id": "us-25-249-to-250-bracket-boundary",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Table 2 boundary 249% -> 0.0840 ($38,968.50 single contiguous)"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "38968.50",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "0.00"
+      },
+      "expected": {
+        "fplPctLine5": "249",
+        "applicableFigureBps": "840",
+        "annualContributionCents": "327300",
+        "allowedPtcCents": "812700"
+      }
+    },
+    {
+      "id": "us-26-299-to-300-flat-996-boundary",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Table 2 boundary 299% -> 0.0993 ($46,793.50 single contiguous)"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "46793.50",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "0.00"
+      },
+      "expected": {
+        "fplPctLine5": "299",
+        "applicableFigureBps": "993",
+        "annualContributionCents": "464700",
+        "allowedPtcCents": "675300"
+      }
+    },
+    {
+      "id": "us-27-large-family-9-persons-contiguous",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Large family of 9 (Contiguous): FPL = $54,150 + $5,500 = $59,650 (400% = $238,600)"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "9",
+        "filingStatus": "mfj",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "family",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "238600.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "2500.00",
+        "monthlySlcspPremiumUsd": "2800.00",
+        "annualAptcPaidUsd": "0.00"
+      },
+      "expected": {
+        "fplCents": "5965000",
+        "cliffThreshold400Cents": "23860000",
+        "fplPctLine5": "400",
+        "applicableFigureBps": "996",
+        "annualContributionCents": "2376500",
+        "allowedPtcCents": "983500",
+        "moopCeilingCents": "2120000"
+      }
+    },
+    {
+      "id": "us-28-large-family-9-persons-alaska",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Large family of 9 (Alaska): FPL = $67,710 + $6,880 = $74,590 (400% = $298,360)"
+      ],
+      "input": {
+        "region": "alaska",
+        "familySize": "9",
+        "filingStatus": "mfj",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "298360.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "3000.00",
+        "monthlySlcspPremiumUsd": "3200.00",
+        "annualAptcPaidUsd": "0.00"
+      },
+      "expected": {
+        "fplCents": "7459000",
+        "cliffThreshold400Cents": "29836000",
+        "fplPctLine5": "400",
+        "applicableFigureBps": "996",
+        "annualContributionCents": "2971700",
+        "allowedPtcCents": "868300"
+      }
+    },
+    {
+      "id": "us-29-large-family-9-persons-hawaii",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Large family of 9 (Hawaii): FPL = $62,300 + $6,330 = $68,630 (400% = $274,520)"
+      ],
+      "input": {
+        "region": "hawaii",
+        "familySize": "9",
+        "filingStatus": "mfj",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "274520.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "2800.00",
+        "monthlySlcspPremiumUsd": "3000.00",
+        "annualAptcPaidUsd": "0.00"
+      },
+      "expected": {
+        "fplCents": "6863000",
+        "cliffThreshold400Cents": "27452000",
+        "fplPctLine5": "400",
+        "applicableFigureBps": "996",
+        "annualContributionCents": "2734200",
+        "allowedPtcCents": "865800"
+      }
+    },
+    {
+      "id": "us-30-zero-income-safe-harbor-full-ptc",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Zero MAGI ($0.00) with Marketplace safe harbor & APTC -> $0 contribution, full enrollment PTC"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "1",
+        "householdMagiUsd": "0.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "500.00",
+        "monthlySlcspPremiumUsd": "600.00",
+        "annualAptcPaidUsd": "6000.00"
+      },
+      "expected": {
+        "fplPctLine5": "0",
+        "isEligible": true,
+        "applicableFigureBps": "210",
+        "annualContributionCents": "0",
+        "allowedPtcCents": "600000",
+        "excessAptcRepaymentCents": "0",
+        "netAnnualPremiumOutOfPocketCents": "0"
+      }
+    },
+    {
+      "id": "us-31-jan1-2026-window-start",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Effective window start 2026-01-01"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "62600.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "4800.00"
+      },
+      "expected": {
+        "fplPctLine5": "400",
+        "allowedPtcCents": "516500"
+      }
+    },
+    {
+      "id": "us-32-dec31-2026-window-end",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Effective window end 2026-12-31"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "1",
+        "filingStatus": "single",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "62600.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "900.00",
+        "monthlySlcspPremiumUsd": "950.00",
+        "annualAptcPaidUsd": "4800.00"
+      },
+      "expected": {
+        "fplPctLine5": "400",
+        "allowedPtcCents": "516500"
+      }
+    },
+    {
+      "id": "us-33-mixed-household-2person-self-only-moop",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "us-aca-ptc-cliff-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "IRS Rev. Proc. 2025-25 (§ 3.01–3.02)",
+        "2026 IRS Form 8962 & Draft Instructions (Oct 20, 2026)",
+        "Public Law 119-21 (§§ 71302, 71304, 71305, 71307)",
+        "90 Fed. Reg. 5917 (2025 HHS Poverty Guidelines)"
+      ],
+      "derivation": [
+        "Mixed 2-person tax household (1 spouse on Medicare, 1 on Self-Only Marketplace QHP): familySize=2 FPL $21,150, coverageType=self_only MOOP $10,600"
+      ],
+      "input": {
+        "region": "contiguous",
+        "familySize": "2",
+        "filingStatus": "mfj",
+        "mfsException2Prior3Years": "0",
+        "planTier": "silver",
+        "coverageType": "self_only",
+        "claimableAsDependent": "0",
+        "hasOtherMec": "0",
+        "incomeBasedSepWithoutQle": "0",
+        "below100SafeHarbor": "0",
+        "householdMagiUsd": "60000.00",
+        "plannedMagiReductionUsd": "0.00",
+        "coverageMonths": "12",
+        "monthlyEnrollmentPremiumUsd": "700.00",
+        "monthlySlcspPremiumUsd": "750.00",
+        "annualAptcPaidUsd": "2400.00"
+      },
+      "expected": {
+        "fplCents": "2115000",
+        "fplPctLine5": "283",
+        "applicableFigureBps": "944",
+        "annualContributionCents": "566400",
+        "allowedPtcCents": "333600",
+        "additionalRefundablePtcCents": "93600",
+        "moopCeilingCents": "1060000"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "62,600.00",
+        null
+      ],
+      "min": "0",
+      "max": "100000000",
+      "extra": [
+        [
+          "62600.00",
+          6260000
+        ],
+        [
+          "62600.01",
+          6260001
+        ],
+        [
+          "1000000.00",
+          100000000
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "US-ACA-AMOUNT: Strict USD cents parser (2 decimals, ungrouped, unsigned, 0..1,000,000.00)"
+    },
+    "fields": {
+      "householdMagiField": {
+        "field": "householdMagiUsd",
+        "outputId": "fplPctLine5",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "62600.00",
+          400
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "62,600.00",
+            null
+          ]
+        ],
+        "basis": "IRC § 36B(d)(2)(B): Household MAGI 0.00..1,000,000.00 USD"
+      },
+      "plannedMagiReductionField": {
+        "field": "plannedMagiReductionUsd",
+        "outputId": "effectiveMagiCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1000.00",
+          6160100
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100.00",
+            null
+          ],
+          [
+            "62602.00",
+            null
+          ]
+        ],
+        "basis": "Verified additional pre-tax MAGI reduction cannot be negative or exceed household MAGI"
+      },
+      "familySizeField": {
+        "field": "familySize",
+        "outputId": "fplCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "4",
+          3215000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "21",
+            null
+          ],
+          [
+            "2.5",
+            null
+          ]
+        ],
+        "basis": "Form 8962 Line 1: Tax family size integer 1..20"
+      },
+      "coverageMonthsField": {
+        "field": "coverageMonths",
+        "outputId": "annualEnrollmentCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "7",
+          630000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "13",
+            null
+          ],
+          [
+            "6.5",
+            null
+          ]
+        ],
+        "basis": "Form 8962 Lines 10–23: Uniform covered months integer 1..12"
+      },
+      "monthlyEnrollmentField": {
+        "field": "monthlyEnrollmentPremiumUsd",
+        "outputId": "annualEnrollmentCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "850.00",
+          1020000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-50.00",
+            null
+          ],
+          [
+            "100000.01",
+            null
+          ]
+        ],
+        "basis": "Form 1095-A Col A: Monthly enrollment premium 0.00..100,000.00 USD"
+      },
+      "monthlySlcspField": {
+        "field": "monthlySlcspPremiumUsd",
+        "outputId": "annualSlcspCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "950.00",
+          1140000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "100000.01",
+            null
+          ]
+        ],
+        "basis": "Form 1095-A Col B: Monthly SLCSP benchmark 0.00..100,000.00 USD"
+      },
+      "annualAptcField": {
+        "field": "annualAptcPaidUsd",
+        "outputId": "excessAptcRepaymentCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "4800.00",
+          480000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ]
+        ],
+        "basis": "Form 1095-A Col C: Annual APTC paid 0.00..1,000,000.00 USD"
+      },
+      "regionEnumField": {
+        "field": "region",
+        "outputId": "fplCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "alaska",
+          1955000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "guam",
+            null
+          ]
+        ],
+        "basis": "Form 8962 Line 4 Tables 1-1/1-2/1-3: contiguous | alaska | hawaii"
+      },
+      "filingStatusEnumField": {
+        "field": "filingStatus",
+        "outputId": "isEligible",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "mfs_no_exception",
+          false
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "married",
+            null
+          ]
+        ],
+        "basis": "IRC § 36B(c)(1)(C): Valid federal filing status enum"
+      },
+      "planTierEnumField": {
+        "field": "planTier",
+        "outputId": "hsaPlanCompatible",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "catastrophic",
+          true
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "copper",
+            null
+          ]
+        ],
+        "basis": "P.L. 119-21 § 71307 & IRC § 36B: Bronze/Silver/Gold/Platinum/Catastrophic/Off-Exchange enum"
+      },
+      "coverageTypeEnumField": {
+        "field": "coverageType",
+        "outputId": "moopCeilingCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "family",
+          2120000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "couple",
+            null
+          ]
+        ],
+        "basis": "CMS 90 Fed. Reg. 27074: self_only ($10,600 MOOP) | family ($21,200 MOOP)"
+      }
+    },
+    "boundaries": {
+      "cliff400HardBoundary": {
+        "field": "householdMagiUsd",
+        "outputId": "allowedPtcCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "householdMagiUsd": "62599.99"
+          },
+          516500
+        ],
+        "at": [
+          {
+            "householdMagiUsd": "62600.00"
+          },
+          516500
+        ],
+        "after": [
+          {
+            "householdMagiUsd": "62600.01"
+          },
+          0
+        ],
+        "basis": "IRC § 36B(c)(1)(A): 2026 400% FPL hard subsidy cliff ($62,600.00 eligible vs $62,600.01 = $0 PTC)"
+      },
+      "jump132To133Boundary": {
+        "field": "householdMagiUsd",
+        "outputId": "applicableFigureBps",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "householdMagiUsd": "20814.00",
+            "annualAptcPaidUsd": "0.00"
+          },
+          210
+        ],
+        "at": [
+          {
+            "householdMagiUsd": "20814.50",
+            "annualAptcPaidUsd": "0.00"
+          },
+          314
+        ],
+        "after": [
+          {
+            "householdMagiUsd": "20815.00",
+            "annualAptcPaidUsd": "0.00"
+          },
+          314
+        ],
+        "basis": "IRS Rev. Proc. 2025-25 Table 2: Statutory jump at 132% -> 133% FPL (2.10% -> 3.14%)"
+      },
+      "floor100FplNoSafeHarborBoundary": {
+        "field": "householdMagiUsd",
+        "outputId": "isEligible",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "householdMagiUsd": "15649.99",
+            "below100SafeHarbor": "0",
+            "annualAptcPaidUsd": "0.00"
+          },
+          false
+        ],
+        "at": [
+          {
+            "householdMagiUsd": "15650.00",
+            "below100SafeHarbor": "0",
+            "annualAptcPaidUsd": "0.00"
+          },
+          true
+        ],
+        "after": [
+          {
+            "householdMagiUsd": "15650.01",
+            "below100SafeHarbor": "0",
+            "annualAptcPaidUsd": "0.00"
+          },
+          true
+        ],
+        "basis": "IRC § 36B(c)(1)(A) & P.L. 119-21 § 71302: Exact 100% FPL eligibility floor ($15,650.00)"
+      },
+      "bracket300Flat996Boundary": {
+        "field": "householdMagiUsd",
+        "outputId": "applicableFigureBps",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "householdMagiUsd": "46793.50",
+            "annualAptcPaidUsd": "0.00"
+          },
+          993
+        ],
+        "at": [
+          {
+            "householdMagiUsd": "46950.00",
+            "annualAptcPaidUsd": "0.00"
+          },
+          996
+        ],
+        "after": [
+          {
+            "householdMagiUsd": "62600.00",
+            "annualAptcPaidUsd": "0.00"
+          },
+          996
+        ],
+        "basis": "IRS Rev. Proc. 2025-25 Table 2: 299% (9.93%) -> 300%–400% flat 9.96%"
+      },
+      "moopSelfVsFamilyBoundary": {
+        "field": "coverageType",
+        "outputId": "moopCeilingCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "familySize": "2",
+            "coverageType": "self_only",
+            "householdMagiUsd": "50000.00"
+          },
+          1060000
+        ],
+        "at": [
+          {
+            "familySize": "2",
+            "coverageType": "family",
+            "householdMagiUsd": "50000.00"
+          },
+          2120000
+        ],
+        "after": [
+          {
+            "familySize": "4",
+            "coverageType": "family",
+            "householdMagiUsd": "50000.00"
+          },
+          2120000
+        ],
+        "basis": "CMS 90 Fed. Reg. 27074: 2026 ACA MOOP $10,600 self-only vs $21,200 family by plan coverageType (independent of tax familySize)"
+      }
+    }
+  }
+}

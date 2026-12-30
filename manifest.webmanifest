@@ -1,0 +1,14 @@
+{
+  "name": "2026 ACA Subsidy Cliff & APTC Calculator",
+  "short_name": "ACA Cliff 2026",
+  "description": "US 2026 ACA Premium Tax Credit (IRC § 36B), 400% FPL hard subsidy cliff, and uncapped APTC repayment calculator (P.L. 119-21 § 71305) — 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f9",
+  "theme_color": "#f4f6f9",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
