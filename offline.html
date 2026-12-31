@@ -10,7 +10,7 @@
   <meta property="og:title" content="2026 ACA Subsidy Cliff &amp; APTC Calculator (IRC § 36B)">
   <meta property="og:description" content="Exact BigInt Form 8962 calculator for the 2026 400% FPL subsidy cliff, Rev. Proc. 2025-25 table (2.10%–9.96%), and uncapped excess APTC repayment.">
   <title>2026 ACA Subsidy Cliff &amp; APTC Calculator</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yh7KFCRuR/r3s2iHEBYLh+rMrixnOxNyskItk1yRPDE=' 'sha256-WR5JYiej9MEqbeXmz8HoYwOPOEys/pQsVSSPkQo4+ks=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-46Q6PKUyFXg9AkeGcajGCrJ7sy5sGZU8cvl3BH26bes=' 'sha256-WmhtjZxNazeWwWBRv3g3hoUya6S9uEDhqwIuqdLPTY0=' 'sha256-DOIZJujj52PP6xL8zQfc09h+bUUre09K3ImCUzvTf9s='; style-src 'sha256-py2hY7mNvGFkpSPHFfDFTvz6lrcAEI2i6M+XF+kQ3/Q='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-WR5JYiej9MEqbeXmz8HoYwOPOEys/pQsVSSPkQo4+ks=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-46Q6PKUyFXg9AkeGcajGCrJ7sy5sGZU8cvl3BH26bes=' 'sha256-WmhtjZxNazeWwWBRv3g3hoUya6S9uEDhqwIuqdLPTY0=' 'sha256-DOIZJujj52PP6xL8zQfc09h+bUUre09K3ImCUzvTf9s='; style-src 'sha256-grwnc6L48EasN6gh0N3696p+5bANZWh2S/lebcZHfgQ='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -566,6 +566,27 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.38); }
   .bar-row { grid-template-columns: 6.4rem minmax(0, 1fr) 5.8rem; }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   @page { margin: 12mm; }
   body { background: #fff; padding: 0; display: block; }
@@ -876,7 +897,7 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.38); }
     <button id="undoBtn" type="button" class="btn-link" hidden data-text="undoBtn">Undo</button>
   </div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';

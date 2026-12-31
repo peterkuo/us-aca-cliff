@@ -551,6 +551,27 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.38); }
   .bar-row { grid-template-columns: 6.4rem minmax(0, 1fr) 5.8rem; }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   @page { margin: 12mm; }
   body { background: #fff; padding: 0; display: block; }
