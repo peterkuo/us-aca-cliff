@@ -3,6 +3,8 @@
 // Bilingual US English (en) + US Spanish (es) dictionary for us-aca-cliff (2026 ACA PTC & 400% FPL Cliff).
 const messages = Object.freeze({
   en: Object.freeze({
+    shareResult: "Share Result",
+    shareCopied: "Result & link copied",
     author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     moreApps: "More apps by TaiOne ↗",
     feedback: "Report issue / suggestion / wish",
@@ -143,6 +145,8 @@ const messages = Object.freeze({
     toastSavedClear: 'Saved browser data cleared.'
   }),
   es: Object.freeze({
+    shareResult: "Compartir resultado",
+    shareCopied: "Resultado y enlace copiados",
     author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
     moreApps: "Más apps de TaiOne ↗",
     feedback: "Reportar problema / sugerencia / idea",
