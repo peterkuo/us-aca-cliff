@@ -10,7 +10,7 @@
   <meta property="og:title" content="2026 ACA Subsidy Cliff &amp; APTC Calculator (IRC § 36B)">
   <meta property="og:description" content="Exact BigInt Form 8962 calculator for the 2026 400% FPL subsidy cliff, Rev. Proc. 2025-25 table (2.10%–9.96%), and uncapped excess APTC repayment.">
   <title>2026 ACA Subsidy Cliff &amp; APTC Calculator</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-WR5JYiej9MEqbeXmz8HoYwOPOEys/pQsVSSPkQo4+ks=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-46Q6PKUyFXg9AkeGcajGCrJ7sy5sGZU8cvl3BH26bes=' 'sha256-WmhtjZxNazeWwWBRv3g3hoUya6S9uEDhqwIuqdLPTY0=' 'sha256-DOIZJujj52PP6xL8zQfc09h+bUUre09K3ImCUzvTf9s='; style-src 'sha256-grwnc6L48EasN6gh0N3696p+5bANZWh2S/lebcZHfgQ='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-etFqbXYXLRn+Rv+xf0mO//AbPqxq1SVGm35MvPjLetc=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-46Q6PKUyFXg9AkeGcajGCrJ7sy5sGZU8cvl3BH26bes=' 'sha256-WmhtjZxNazeWwWBRv3g3hoUya6S9uEDhqwIuqdLPTY0=' 'sha256-DOIZJujj52PP6xL8zQfc09h+bUUre09K3ImCUzvTf9s='; style-src 'sha256-n3he+EXk/qiiV4nci70GlM56hwAGBkWWU9kAAesQkrk='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -597,6 +597,10 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.38); }
   .workbench-grid .input-card { display: none !important; }
   .card { border: 1px solid #bbb; margin-bottom: 10px; break-inside: avoid; }
 }
+
+.about-footer { border-top: 1px solid var(--line, #d6d5c9); margin-top: 1rem; padding-top: .85rem; font-size: .9rem; }
+.about-footer .footer-links { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin-top: .45rem; }
+.about-footer .footer-links a { min-height: 44px; display: inline-flex; align-items: center; }
 </style>
 </head>
 <body>
@@ -888,8 +892,37 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.38); }
       </div>
       <h3 data-text="updatesHeading">Offline &amp; Updates</h3>
     <p data-text="fixedVersion"></p>
-      <p class="license-line"><a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="directoryLink">TaiOne Web Apps Directory</a> · <a href="./LICENSE" dir="ltr" data-text="licenseLabel">MIT License</a></p>
+      <p class="license-line"> · <a href="./LICENSE" dir="ltr" data-text="licenseLabel">MIT License</a></p>
     </div>
+  
+    <footer class="about-footer">
+      <p data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=us-aca-cliff&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026–2027 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
   </dialog>
 
   <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
@@ -905,6 +938,9 @@ const RELEASE = 'v002';
 // Bilingual US English (en) + US Spanish (es) dictionary for us-aca-cliff (2026 ACA PTC & 400% FPL Cliff).
 const messages = Object.freeze({
   en: Object.freeze({
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    moreApps: "More apps by TaiOne ↗",
+    feedback: "Report issue / suggestion / wish",
     appTitle: '2026 ACA Subsidy Cliff & APTC Calculator',
     regionBadge: 'US · 2026 IRC § 36B',
     langToggleLabel: 'ES',
@@ -1042,6 +1078,9 @@ const messages = Object.freeze({
     toastSavedClear: 'Saved browser data cleared.'
   }),
   es: Object.freeze({
+    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    moreApps: "Más apps de TaiOne ↗",
+    feedback: "Reportar problema / sugerencia / idea",
     appTitle: 'Calculadora ACA 2026: Precipicio 400% FPL y APTC',
     regionBadge: 'EE. UU. · 2026 IRC § 36B',
     langToggleLabel: 'EN',

@@ -3,6 +3,9 @@
 // Bilingual US English (en) + US Spanish (es) dictionary for us-aca-cliff (2026 ACA PTC & 400% FPL Cliff).
 const messages = Object.freeze({
   en: Object.freeze({
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    moreApps: "More apps by TaiOne ↗",
+    feedback: "Report issue / suggestion / wish",
     appTitle: '2026 ACA Subsidy Cliff & APTC Calculator',
     regionBadge: 'US · 2026 IRC § 36B',
     langToggleLabel: 'ES',
@@ -140,6 +143,9 @@ const messages = Object.freeze({
     toastSavedClear: 'Saved browser data cleared.'
   }),
   es: Object.freeze({
+    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    moreApps: "Más apps de TaiOne ↗",
+    feedback: "Reportar problema / sugerencia / idea",
     appTitle: 'Calculadora ACA 2026: Precipicio 400% FPL y APTC',
     regionBadge: 'EE. UU. · 2026 IRC § 36B',
     langToggleLabel: 'EN',
